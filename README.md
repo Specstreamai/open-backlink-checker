@@ -88,6 +88,19 @@ No seats and no monthly fee. A call the index does not answer is free.
 * API page and docs: [specstream.ai/backlinks-api](https://specstream.ai/backlinks-api)
 * Open dataset, 10,000 domains, CC BY 4.0: [GitHub](https://github.com/Specstreamai/open-web-authority-10k), [Hugging Face](https://huggingface.co/datasets/SpecStreamAI/open-web-authority-10k), [Kaggle](https://www.kaggle.com/datasets/specstream/open-web-authority-10k)
 
+## Free tools and the MCP server
+
+In the browser, no signup:
+
+* [Domain profile, stripe.com](https://specstream.ai/data/domain/stripe.com): the public page for one domain, with its authority, referring domains, rank and top backlinks.
+* [DORA subprocessor check](https://specstream.ai/tools/dora-subprocessor-check): a SaaS vendor's subprocessors with their LEIs, as Register of Information rows.
+* [Google CSE migrator](https://specstream.ai/tools/google-cse-migrator): run a Custom Search query on the drop in endpoint in the browser.
+* [Token tax calculator](https://specstream.ai/tools/token-tax-calculator): how many tokens a search reply puts in front of your model, and what that costs. Measured script and results: [web-search-api-benchmarks/token-tax](https://github.com/Specstreamai/web-search-api-benchmarks/tree/main/token-tax).
+
+For agents:
+
+* MCP server: `https://api.specstream.ai/mcp` (Streamable HTTP, Bearer key or OAuth) gives an agent the same calls. Setup for each client: [specstream.ai/docs/mcp](https://specstream.ai/docs/mcp).
+
 ## Tests
 
 ```bash
