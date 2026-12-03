@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 report.csv
+dist/
+node_modules/
+*.tgz

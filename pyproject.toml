@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "open-backlink-checker"
+version = "1.0.0"
+description = "Bulk Domain Authority, backlinks, anchor texts and live authority badges from your terminal, on the SpecStream Link Graph API (223.9M scored domains)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.8"
+authors = [{ name = "SpecStream", email = "support@specstream.ai" }]
+keywords = ["backlinks", "backlink-checker", "domain-authority", "referring-domains", "anchor-text", "seo", "link-graph", "bulk-da-checker", "specstream"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+]
+
+[project.urls]
+Homepage = "https://specstream.ai/tools/backlink-checker"
+"Backlinks API" = "https://specstream.ai/backlinks-api"
+Pricing = "https://specstream.ai/pricing"
+Source = "https://github.com/Specstreamai/open-backlink-checker"
+Issues = "https://github.com/Specstreamai/open-backlink-checker/issues"
+
+[project.scripts]
+open-backlink-checker = "open_backlink_checker.check_authority:main"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"check_authority.py" = "open_backlink_checker/check_authority.py"
+"sample_top_500.csv" = "open_backlink_checker/sample_top_500.csv"
+
+[tool.hatch.build.targets.sdist]
+include = ["check_authority.py", "check-authority.mjs", "sample_top_500.csv", "test_check_authority.py", "README.md", "LICENSE", "package.json"]

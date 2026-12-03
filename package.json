@@ -1,0 +1,15 @@
+{
+  "name": "@specstream/open-backlink-checker",
+  "version": "1.0.0",
+  "description": "Bulk Domain Authority, backlinks, anchor texts and live authority badges from your terminal, on the SpecStream Link Graph API (223.9M scored domains).",
+  "type": "module",
+  "bin": { "open-backlink-checker": "check-authority.mjs" },
+  "files": ["check-authority.mjs", "sample_top_500.csv", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "keywords": ["backlinks", "backlink-checker", "domain-authority", "referring-domains", "anchor-text", "seo", "link-graph", "bulk-da-checker", "specstream"],
+  "homepage": "https://specstream.ai/tools/backlink-checker",
+  "repository": { "type": "git", "url": "git+https://github.com/Specstreamai/open-backlink-checker.git" },
+  "bugs": { "url": "https://github.com/Specstreamai/open-backlink-checker/issues" },
+  "author": "SpecStream <support@specstream.ai> (https://specstream.ai)",
+  "license": "MIT"
+}

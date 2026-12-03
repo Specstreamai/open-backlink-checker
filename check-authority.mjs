@@ -6,7 +6,7 @@
 //   node check-authority.mjs site-intel stripe.com
 //   node check-authority.mjs badge stripe.com [--format markdown|html|url]
 // Live calls read SPECSTREAM_API_KEY. Free $2 credit, no card: https://specstream.ai/workspace
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -91,6 +91,6 @@ async function main(argv) {
   return 0;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1])) {
   main(process.argv.slice(2)).then((c) => process.exit(c), (e) => { console.error(`error: ${e.message}`); process.exit(1); });
 }

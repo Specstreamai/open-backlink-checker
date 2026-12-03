@@ -9,9 +9,13 @@ Bulk Domain Authority, backlinks, anchor texts and live authority badges from yo
 Try it in two seconds with no key and no sign up:
 
 ```bash
-git clone https://github.com/Specstreamai/open-backlink-checker && cd open-backlink-checker
-python3 check_authority.py authority github.com stripe.com notion.so --offline-sample
+pipx install open-backlink-checker        # or: pip install open-backlink-checker
+open-backlink-checker authority github.com stripe.com notion.so --offline-sample
+
+npx @specstream/open-backlink-checker authority github.com stripe.com --offline-sample
 ```
+
+PyPI: [open-backlink-checker](https://pypi.org/project/open-backlink-checker/). npm: [@specstream/open-backlink-checker](https://www.npmjs.com/package/@specstream/open-backlink-checker). From a clone, `python3 check_authority.py` and `node check-authority.mjs` take the same commands.
 
 ```
 domain                               DA         rank  source
@@ -31,9 +35,9 @@ notion.so                          68.6         #422  offline-sample
 The badge is free, needs no key and updates itself. Generate it for any domain:
 
 ```bash
-python3 check_authority.py badge yourdomain.com                 # Markdown
-python3 check_authority.py badge yourdomain.com --format html   # HTML
-python3 check_authority.py badge yourdomain.com --format rst    # reStructuredText
+open-backlink-checker badge yourdomain.com                 # Markdown
+open-backlink-checker badge yourdomain.com --format html   # HTML
+open-backlink-checker badge yourdomain.com --format rst    # reStructuredText
 ```
 
 ## Live API in one minute
@@ -43,18 +47,18 @@ python3 check_authority.py badge yourdomain.com --format rst    # reStructuredTe
 3. Run:
 
 ```bash
-python3 check_authority.py authority stripe.com notion.so linear.app
-python3 check_authority.py backlinks stripe.com --limit 20
-python3 check_authority.py anchors stripe.com
-python3 check_authority.py site-intel stripe.com
-python3 check_authority.py bulk --csv domains.csv --out report.csv
+open-backlink-checker authority stripe.com notion.so linear.app
+open-backlink-checker backlinks stripe.com --limit 20
+open-backlink-checker anchors stripe.com
+open-backlink-checker site-intel stripe.com
+open-backlink-checker bulk --csv domains.csv --out report.csv
 ```
 
 Node.js 18+ has the same commands:
 
 ```bash
-node check-authority.mjs authority stripe.com notion.so
-node check-authority.mjs badge stripe.com --format html
+npx @specstream/open-backlink-checker authority stripe.com notion.so
+npx @specstream/open-backlink-checker badge stripe.com --format html
 ```
 
 `bulk` reads the `domain`, `url`, `website` or `site` column of any CSV (or the first column), cleans `https://www.` and paths, removes duplicates, and sends 100 domains per call. The report has `domain, known, domain_authority, global_rank, referring_domains, source`. Add `--offline-sample` to run it on the bundled top 500 with no key.
@@ -86,6 +90,8 @@ No seats and no monthly fee. A call the index does not answer is free.
 
 * Check any domain in the browser: [specstream.ai/tools/backlink-checker](https://specstream.ai/tools/backlink-checker)
 * API page and docs: [specstream.ai/backlinks-api](https://specstream.ai/backlinks-api)
+* Search API, with a drop in for Google Custom Search: [specstream.ai/search-api](https://specstream.ai/search-api)
+* Pricing: [specstream.ai/pricing](https://specstream.ai/pricing)
 * Open dataset, 10,000 domains, CC BY 4.0: [GitHub](https://github.com/Specstreamai/open-web-authority-10k), [Hugging Face](https://huggingface.co/datasets/SpecStreamAI/open-web-authority-10k), [Kaggle](https://www.kaggle.com/datasets/specstream/open-web-authority-10k)
 
 ## Free tools and the MCP server
